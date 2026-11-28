@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق نور الإسلام - الإصدار الرسمي</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #06281e 0%, #0d4b38 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: #f3d266;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 12px; color: #ffffff; }
+    p { color: #d1e5de; line-height: 1.6; margin-bottom: 28px; font-size: 1rem; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-android { background: #10b981; color: #052e16; }
+    .btn-web { background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .info { font-size: 0.82rem; color: #9ec4b8; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">الإصدار 1.0.0 • مجاني بالكامل</span>
+    <h1>تطبيق نور الإسلام</h1>
+    <p>منصتك الإسلامية الشاملة للقرآن الكريم، الأذكار، ومواقيت الصلاة بتصميم عصري وسريع يعمل على هاتفك.</p>
+
+    <a class="btn btn-android" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-Al-Islam-PRO-Ap/releases/download/1.0.0/Noor-Al-Islam-PRO.apk.apk">
+      <span>تحميل للأندرويد (APK - 20.3 MB)</span>
+    </a>
+
+    <a class="btn btn-web" href="Noor.html">
+      <span>تشغيل نسخة الويب والآيفون مباشرة</span>
+    </a>
+
+    <div class="info">في حال ظهور تنبيه عند التثبيت على أندرويد، اختر "التثبيت على أي حال" أو فعّل التثبيت من مصادر غير معروفة.</div>
+  </div>
+</body>
+</html>
