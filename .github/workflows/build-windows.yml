@@ -1,0 +1,31 @@
+name: Build Windows App
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify project files
+        shell: pwsh
+        run: |
+          Write-Host "Preparing Noor Al-Islam Windows build package..."
+          New-Item -ItemType Directory -Force -Path "dist/windows" | Out-Null
+          if (Test-Path "index.html") { Copy-Item "index.html" "dist/windows/" -Force }
+          if (Test-Path "version.json") { Copy-Item "version.json" "dist/windows/" -Force }
+          if (Test-Path "sw.js") { Copy-Item "sw.js" "dist/windows/" -Force }
+          if (Test-Path "NoorAlIslam") { Copy-Item "NoorAlIslam" "dist/windows/NoorAlIslam" -Recurse -Force }
+          Compress-Archive -Path "dist/windows/*" -DestinationPath "dist/Noor-Al-Islam-Windows-2.5.0.zip" -Force
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noor-Al-Islam-Windows-2.5.0
+          path: dist/Noor-Al-Islam-Windows-2.5.0.zip
