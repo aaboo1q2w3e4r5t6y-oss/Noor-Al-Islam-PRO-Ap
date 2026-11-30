@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تطبيق نور الإسلام - الإصدار الرسمي</title>
+  <title>تطبيق نور الإسلام - الإصدار 2.5.0</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: linear-gradient(135deg, #06281e 0%, #0d4b38 100%);
-      color: #ffffff;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: linear-gradient(135deg, #022c22, #064e3b);
+      color: #ffffff;
     }
     .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      max-width: 480px;
       width: 100%;
+      max-width: 480px;
+      background: rgba(2, 44, 34, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
       padding: 40px 28px;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
@@ -55,24 +54,84 @@
     .btn:hover { transform: translateY(-2px); opacity: 0.95; }
     .btn-android { background: #10b981; color: #052e16; }
     .btn-web { background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
-    .info { font-size: 0.82rem; color: #9ec4b8; margin-top: 18px; }
+    .btn-win { background: rgba(212, 175, 55, 0.18); color: #fde68a; border: 1px solid rgba(212, 175, 55, 0.45); }
+    .info { font-size: 0.82rem; color: #9ec4b8; margin-top: 18px; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">الإصدار 1.0.1 • مجاني بالكامل</span>
+    <span class="badge">الإصدار 2.5.0 • مجاني بالكامل</span>
     <h1>تطبيق نور الإسلام</h1>
-    <p>منصتك الإسلامية الشاملة للقرآن الكريم، الأذكار، ومواقيت الصلاة بتصميم عصري وسريع يعمل على هاتفك.</p>
+    <p>منصتك الإسلامية الشاملة للقرآن الكريم، الأذكار، ومواقيت الصلاة بتصميم عصري وسريع يعمل على هاتفك وجهازك.</p>
 
-    <a class="btn btn-android" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-Al-Islam-PRO-Ap/releases/download/1.0.1/app-debug.apk">
-      <span>تحميل للأندرويد (APK - 20.3 MB)</span>
+    <a class="btn btn-android" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-Al-Islam-PRO-Ap/releases/latest">
+      <span>تحميل للأندرويد (الإصدار 2.5.0)</span>
     </a>
 
-    <a class="btn btn-web" href="NoorAllslam/1-الموقع%20(HTML)/NoorAlIslam.html">
+    <a class="btn btn-web" href="NoorAlIslam/1-20%الموقع(HTML)/NoorALIslam.html">
       <span>تشغيل نسخة الويب والآيفون مباشرة</span>
+    </a>
+
+    <a class="btn btn-win" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-Al-Islam-PRO-Ap/releases/latest">
+      <span>تحميل نسخة الويندوز (الإصدار 2.5.0)</span>
     </a>
 
     <div class="info">في حال ظهور تنبيه عند التثبيت على أندرويد، اختر "التثبيت على أي حال" أو فعّل التثبيت من مصادر غير معروفة.</div>
   </div>
-</body>
-</html>
+
+  <script>
+  (function () {
+    const CURRENT_VERSION = "2.5.0";
+    const VERSION_URL = "https://aaboo1q2w3e4r5t6y-oss.github.io/Noor-Al-Islam-PRO-Ap/version.json";
+
+    function parseVer(v) {
+      return String(v || "0.0.0").trim().split(".").map(n => parseInt(n, 10) || 0);
+    }
+
+    function isNewer(remote, local) {
+      const a = parseVer(remote), b = parseVer(local);
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        const x = a[i] || 0, y = b[i] || 0;
+        if (x > y) return true;
+        if (x < y) return false;
+      }
+      return false;
+    }
+
+    function showUpdateModal(info) {
+      if (document.getElementById("noor-update-modal")) return;
+      const box = document.createElement("div");
+      box.id = "noor-update-modal";
+      box.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif;";
+      box.innerHTML = `
+        <div dir="rtl" style="background:#064e3b;color:#fff;border:1px solid #d4af37;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:right;">
+          <div style="font-size:18px;font-weight:700;margin-bottom:8px;">${info.title || ("يتوفر إصدار جديد " + info.latestVersion)}</div>
+          <div style="font-size:14px;line-height:1.7;color:#ecfdf5;margin-bottom:18px;">${info.message || "يوجد تحديث جديد متاح للتطبيق."}</div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button id="noor-upd-later" style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;">لاحقاً</button>
+            <button id="noor-upd-now" style="padding:10px 18px;border-radius:10px;border:none;background:#d4af37;color:#022c22;font-weight:700;cursor:pointer;">تحديث الآن</button>
+          </div>
+        </div>`;
+      document.body.appendChild(box);
+      document.getElementById("noor-upd-later").onclick = () => box.remove();
+      document.getElementById("noor-upd-now").onclick = async () => {
+        if ("serviceWorker" in navigator) {
+          try {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.update();
+          } catch (e) {}
+        }
+        if (info.url) {
+          window.open(info.url, "_blank", "noopener,noreferrer");
+        } else {
+          location.reload(true);
+        }
+      };
+    }
+
+    async function checkUpdate() {
+      if (!navigator.onLine) return;
+      try {
+        const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
