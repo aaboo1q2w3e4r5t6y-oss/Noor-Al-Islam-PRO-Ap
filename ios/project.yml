@@ -1,0 +1,62 @@
+name: NoorIslam
+options:
+  bundleIdPrefix: com.noor
+  deploymentTarget:
+    iOS: "16.4"
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: "" # ضع Team ID الخاص بك هنا
+    MARKETING_VERSION: "2.5.0"
+    CURRENT_PROJECT_VERSION: "250"
+targets:
+  NoorIslam:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: NoorIslam
+      - path: Shared
+    resources:
+      - path: ../web
+        type: folder
+        buildPhase: resources
+    entitlements:
+      path: NoorIslam/NoorIslam.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.noor.islam]
+        com.apple.application-identifier: $(AppIdentifierPrefix)$(CFBundleIdentifier)
+    info:
+      path: NoorIslam/Info.plist
+      properties:
+        CFBundleDisplayName: نور الإسلام
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [audio]
+        NSLocationWhenInUseUsageDescription: لحساب مواقيت الصلاة واتجاه القبلة بدقة
+        NSMotionUsageDescription: لتشغيل بوصلة القبلة الحية
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.noor.islam
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: NoorWidget
+  NoorWidget:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: NoorWidget
+      - path: Shared
+    entitlements:
+      path: NoorWidget/NoorWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.noor.islam]
+    info:
+      path: NoorWidget/Info.plist
+      properties:
+        CFBundleDisplayName: مواقيت الصلاة
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.noor.islam.widget
